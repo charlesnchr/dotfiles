@@ -176,7 +176,7 @@ setopt MENU_COMPLETE
 
 zmodload -i zsh/complist
 
-source $HOME/dotfiles/.zshrc_local
+[[ -f $HOME/dotfiles/.zshrc_local ]] && source $HOME/dotfiles/.zshrc_local
 
 autoload -Uz edit-command-line
 zle -N edit-command-line
@@ -226,9 +226,6 @@ alias zjr='pkill -9 zellij 2>/dev/null; sleep 0.3; for s in $(zellij list-sessio
 if [[ -z "$ZELLIJ" && -f "$HOME/.cache/zellij-pending-session" ]]; then
     zj
 fi
-if [[ "$(hostname)" = "nixos" ]]; then
-    export PATH="$HOME/.npm-global/bin:$PATH"
-fi
 
 # pnpm
 export PNPM_HOME="$HOME/.local/share/pnpm"
@@ -245,7 +242,7 @@ esac
 # Kiro CLI post block. Keep at the bottom of this file.
 [[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
 
-export PATH="/Users/cc/.pixi/bin:$PATH"
+[[ -d $HOME/.pixi/bin ]] && export PATH="$HOME/.pixi/bin:$PATH"
 
 # Hermes Agent — ensure ~/.local/bin is on PATH
 export PATH="$HOME/.local/bin:$PATH"
