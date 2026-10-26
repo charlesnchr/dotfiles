@@ -1,6 +1,5 @@
 {
   "audioRetentionDays" : 0,
-  "cleanupModelOverride" : "gemini-3.8-flash",
   "customInstructions" : "If I start a sentence with something that sounds like lowercase, it is actually an instruction, and I would like you to then transform the rest of the sentence with the logic below, these rules. If the sentence of the transcription does not start with this lowercase keyword, then you can ignore this instruction:\n\nWrite ordinary prose in lowercase, including sentence beginnings, the pronoun I, personal names, and ordinary acronyms. Preserve meaningful capitalization in code, case-sensitive identifiers, file names and paths, URLs, email addresses, command-line flags, and established mixed-case technical names such as NixOS, ChatGPT, and LiteLLM. Do not change the wording or meaning merely to apply this style.",
   "customInstructionsEnabled" : false,
   "dictionary" : [
