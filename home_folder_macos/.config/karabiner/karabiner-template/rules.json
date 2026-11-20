@@ -997,6 +997,12 @@
                   "is_pointing_device": false,
                   "product_id": 4385,
                   "vendor_id": 19280
+                },
+                {
+                  "description": "haili58",
+                  "is_keyboard": true,
+                  "product_id": 24926,
+                  "vendor_id": 7504
                 }
               ],
               "type": "device_unless"
