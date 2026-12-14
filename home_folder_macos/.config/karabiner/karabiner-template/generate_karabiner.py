@@ -78,6 +78,7 @@ PROFILES = [
         "selected": True,
         "rules": [
             "Corne macro pad: Jot dictation and Hermes",
+            "Haili58 Fn/Nav + Shift: URX22 mic (R), Stereo/Phones switch (F), mute (T), play/pause (G)",
             "Vi Mode [S as Trigger Key]",
             "Option shortcut layer (frees opt+key from special chars for use as shortcuts)",
             "CapsLock to Hyper/Escape",
@@ -101,6 +102,7 @@ PROFILES = [
         "name": "Gaming",
         "rules": [
             "Corne macro pad: Jot dictation and Hermes",
+            "Haili58 Fn/Nav + Shift: URX22 mic (R), Stereo/Phones switch (F), mute (T), play/pause (G)",
             "CapsLock to Hyper/Escape",
             "Hyper Navigation",
             "Fixing ae oe aa",
@@ -115,6 +117,7 @@ PROFILES = [
         "name": "Simple",
         "rules": [
             "Corne macro pad: Jot dictation and Hermes",
+            "Haili58 Fn/Nav + Shift: URX22 mic (R), Stereo/Phones switch (F), mute (T), play/pause (G)",
             "CapsLock to Hyper/Escape",
             "Hyper Navigation",
             "Fixing ae oe aa",

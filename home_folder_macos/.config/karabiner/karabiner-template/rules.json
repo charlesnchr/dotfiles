@@ -87,6 +87,119 @@
       ]
     },
     {
+      "description": "Haili58 Fn/Nav + Shift: URX22 mic (R), Stereo/Phones switch (F), mute (T), play/pause (G)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "device_if",
+              "identifiers": [
+                {
+                  "vendor_id": 7504,
+                  "product_id": 24926
+                }
+              ]
+            }
+          ],
+          "from": {
+            "consumer_key_code": "volume_increment",
+            "modifiers": {
+              "mandatory": [
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "\"$HOME/Applications/URX Volume.app/Contents/MacOS/URXVolume\" mic toggle"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "device_if",
+              "identifiers": [
+                {
+                  "vendor_id": 7504,
+                  "product_id": 24926
+                }
+              ]
+            }
+          ],
+          "from": {
+            "consumer_key_code": "volume_decrement",
+            "modifiers": {
+              "mandatory": [
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "\"$HOME/Applications/URX Volume.app/Contents/MacOS/URXVolume\" target toggle"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "device_if",
+              "identifiers": [
+                {
+                  "vendor_id": 7504,
+                  "product_id": 24926
+                }
+              ]
+            }
+          ],
+          "from": {
+            "consumer_key_code": "scan_next_track",
+            "modifiers": {
+              "mandatory": [
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "consumer_key_code": "mute"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "device_if",
+              "identifiers": [
+                {
+                  "vendor_id": 7504,
+                  "product_id": 24926
+                }
+              ]
+            }
+          ],
+          "from": {
+            "consumer_key_code": "scan_previous_track",
+            "modifiers": {
+              "mandatory": [
+                "shift"
+              ]
+            }
+          },
+          "to": [
+            {
+              "consumer_key_code": "play_or_pause"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "description": "Vi Mode [S as Trigger Key]",
       "manipulators": [
         {
