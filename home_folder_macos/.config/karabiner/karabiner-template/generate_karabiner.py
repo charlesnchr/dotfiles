@@ -13,7 +13,6 @@ should import. Then run the script.
 """
 
 import json
-import string
 import sys
 from pathlib import Path
 from typing import Dict, List
@@ -29,7 +28,6 @@ GLOBAL = {
 }
 
 PARAMETERS = {
-    "basic.simultaneous_threshold_milliseconds": 150,
     "basic.to_if_alone_timeout_milliseconds": 300,
 }
 
@@ -73,6 +71,8 @@ def devices() -> List[dict]:
 # currently deactivated:
 # "Option keys for symbols", "Option keys for home row",
 
+OPTION_SHORTCUTS = "Option shortcut layer (frees opt+key from special chars for use as shortcuts)"
+
 PROFILES = [
     {
         "name": "Default profile",
@@ -80,8 +80,7 @@ PROFILES = [
         "rules": [
             "Corne macro pad: Jot dictation and Hermes",
             "Haili58 Fn/Nav + Shift: URX22 mic (R), Stereo/Phones switch (F), mute (T), play/pause (G)",
-            "Vi Mode [S as Trigger Key]",
-            "Option shortcut layer (frees opt+key from special chars for use as shortcuts)",
+            OPTION_SHORTCUTS,
             "CapsLock to Hyper/Escape",
             "Hyper Navigation",
             "Hyper + P: Open Whispr (Alt+F17)",
@@ -134,8 +133,8 @@ PROFILES = [
 # ---------------------------------------------------------------------------
 
 
-def haili58_modes():
-    """Consume ZMK mode signals before the global Vi and Bento shortcuts."""
+def haili58_modes(profile):
+    """Apply Haili58 mode overrides before the Mac's global shortcuts."""
     device = {"type": "device_if", "identifiers": [{"vendor_id": 7504, "product_id": 24926}]}
     variable = "haili58_mode"
     rules = []
@@ -155,18 +154,16 @@ def haili58_modes():
     for key, mode in (("f21", "base"), ("f22", "gaming"), ("f23", "interview")):
         bind(key, {"set_variable": {"name": variable, "value": mode}})
 
-    # Keep the normal Option launchers ahead of Gaming's catch-all letters.
-    shortcuts = ALL_RULES["Option shortcut layer (frees opt+key from special chars for use as shortcuts)"]
-    for shortcut in shortcuts["manipulators"]:
-        rules.append({
-            **shortcut,
-            "conditions": [device, {"type": "variable_if", "name": variable, "value": "gaming"}],
-        })
+    # The Default profile already provides these shortcuts in every mode.
+    if OPTION_SHORTCUTS not in profile["rules"]:
+        for shortcut in ALL_RULES[OPTION_SHORTCUTS]["manipulators"]:
+            rules.append({
+                **shortcut,
+                "conditions": [device, {"type": "variable_if", "name": variable, "value": "gaming"}],
+            })
 
-    # Identity mappings win before simultaneous shortcuts such as S+W.
-    plain = list(string.ascii_lowercase + string.digits)
-    plain.extend(["comma", "period", "slash", "semicolon", "quote", "backslash", "spacebar"])
-    for key in plain:
+    # Bypass the MacBook's Hyper and Control holds while gaming.
+    for key in ("slash", "backslash"):
         bind(key, {"key_code": key}, "gaming")
 
     block = {"key_code": "vk_none"}
@@ -183,7 +180,7 @@ def build():
 
     for p in PROFILES:
         # translate description strings to full rule dicts
-        profile_rules: List[dict] = [haili58_modes()]
+        profile_rules: List[dict] = [haili58_modes(p)]
         for desc in p["rules"]:
             rule = ALL_RULES.get(desc)
             if not rule:
