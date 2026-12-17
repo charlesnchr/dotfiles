@@ -155,6 +155,14 @@ def haili58_modes():
     for key, mode in (("f21", "base"), ("f22", "gaming"), ("f23", "interview")):
         bind(key, {"set_variable": {"name": variable, "value": mode}})
 
+    # Keep the normal Option launchers ahead of Gaming's catch-all letters.
+    shortcuts = ALL_RULES["Option shortcut layer (frees opt+key from special chars for use as shortcuts)"]
+    for shortcut in shortcuts["manipulators"]:
+        rules.append({
+            **shortcut,
+            "conditions": [device, {"type": "variable_if", "name": variable, "value": "gaming"}],
+        })
+
     # Identity mappings win before simultaneous shortcuts such as S+W.
     plain = list(string.ascii_lowercase + string.digits)
     plain.extend(["comma", "period", "slash", "semicolon", "quote", "backslash", "spacebar"])
