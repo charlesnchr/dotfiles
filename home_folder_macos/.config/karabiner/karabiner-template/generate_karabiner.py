@@ -13,6 +13,7 @@ should import. Then run the script.
 """
 
 import json
+import string
 import sys
 from pathlib import Path
 from typing import Dict, List
@@ -133,12 +134,48 @@ PROFILES = [
 # ---------------------------------------------------------------------------
 
 
+def haili58_modes():
+    """Consume ZMK mode signals before the global Vi and Bento shortcuts."""
+    device = {"type": "device_if", "identifiers": [{"vendor_id": 7504, "product_id": 24926}]}
+    variable = "haili58_mode"
+    rules = []
+
+    def bind(key, output, mode=None, mandatory=None):
+        conditions = [device]
+        if mode:
+            conditions.append({"type": "variable_if", "name": variable, "value": mode})
+        modifiers = {"mandatory": mandatory} if mandatory else {"optional": ["any"]}
+        rules.append({
+            "type": "basic",
+            "conditions": conditions,
+            "from": {"key_code": key, "modifiers": modifiers},
+            "to": [output],
+        })
+
+    for key, mode in (("f21", "base"), ("f22", "gaming"), ("f23", "interview")):
+        bind(key, {"set_variable": {"name": variable, "value": mode}})
+
+    # Identity mappings win before simultaneous shortcuts such as S+W.
+    plain = list(string.ascii_lowercase + string.digits)
+    plain.extend(["comma", "period", "slash", "semicolon", "quote", "backslash", "spacebar"])
+    for key in plain:
+        bind(key, {"key_code": key}, "gaming")
+
+    block = {"key_code": "vk_none"}
+    for key in ("f3", "f4", "f5", "f17", "f18", "fn"):
+        bind(key, block, "interview")
+    for key in ("p", "r", "spacebar"):
+        bind(key, block, "interview", ["right_option", "right_control", "right_shift"])
+    bind("r", block, "interview", ["control", "option"])  # Retry Last Transcription
+    return {"description": "Haili58 Base, Gaming and Interview modes", "manipulators": rules}
+
+
 def build():
     cfg = {"global": GLOBAL, "profiles": []}
 
     for p in PROFILES:
         # translate description strings to full rule dicts
-        profile_rules: List[dict] = []
+        profile_rules: List[dict] = [haili58_modes()]
         for desc in p["rules"]:
             rule = ALL_RULES.get(desc)
             if not rule:
