@@ -1,9 +1,8 @@
 #!/bin/bash
 # Create missing priority windows and sort
 
-# Remember current active window index (more reliable than name)
-current_window_index=$(tmux display-message -p "#{window_index}")
-current_window_name=$(tmux display-message -p "#{window_name}")
+# Window IDs survive renaming and renumbering.
+current_window_id=$(tmux display-message -p "#{window_id}")
 
 # Check for ranger window
 if ! tmux list-windows -F "#{window_name}" | grep -qi "ranger"; then
@@ -38,5 +37,4 @@ if ! tmux list-windows -F "#{window_name}" | grep -q "^zsh$"; then
     fi
 fi
 
-# Now sort them using the reliable script, passing the original window name
-~/bin/tmux-sort-windows.sh "$current_window_name"
+~/bin/tmux-sort-windows.sh "$current_window_id"

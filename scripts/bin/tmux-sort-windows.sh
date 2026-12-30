@@ -1,8 +1,8 @@
 #!/bin/bash
 # Simple window sorting - move windows to correct positions
 
-# Use provided window name or remember current active window name
-current_window_name="${1:-$(tmux display-message -p "#{window_name}")}"
+# Prefer the active window ID when no target was supplied. Names can repeat.
+original_target="${1:-$(tmux display-message -p "#{window_id}")}"
 
 # First move everything to high temp numbers to avoid conflicts
 for i in {1..20}; do
@@ -53,5 +53,5 @@ fi
 tmux move-window -r
 
 # Switch back to the window that was originally active
-tmux select-window -t "$current_window_name" 2>/dev/null
+tmux select-window -t "$original_target" 2>/dev/null
 
